@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Remove Database - Kano State University Libraries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f5f7fa; }
+        
+        .sidebar {
+            background: linear-gradient(180deg, #1a365d 0%, #2d3748 100%);
+            min-height: 100vh;
+        }
+        
+        .sidebar-item {
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .sidebar-item:hover, .sidebar-item.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #667eea;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        
+        .submit-btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .submit-btn.add {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+        }
+        
+        .submit-btn.remove {
+            background: linear-gradient(135deg, #eb3349, #f45c43);
+            color: white;
+        }
+        
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: #e2e8f0;
+            color: #4a5568;
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .database-item {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+        
+        .database-item:hover { background: #edf2f7; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+        }
+        
+        .notification.show { transform: translateX(0); }
+        .notification.success { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .notification.error { background: linear-gradient(135deg, #eb3349, #f45c43); }
+        .notification.info { background: linear-gradient(135deg, #667eea, #764ba2); }
+        
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .action-btn.remove {
+            background: linear-gradient(135deg, #eb3349, #f45c43);
+            color: white;
+        }
+        
+        .action-btn.view {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 fixed left-0 top-0 h-full z-50">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-university text-white"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">Admin Panel</span>
+                </div>
+                
+                <nav>
+                    <a href="admin.html" class="sidebar-item">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'databases')">
+                        <i class="fas fa-database"></i> Databases
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'users')">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'analytics')">
+                        <i class="fas fa-chart-line"></i> Analytics
+                    </a>
+                    <a href="user-stats.html" class="sidebar-item">
+                        <i class="fas fa-table"></i> User Statistics
+                    </a>
+                    <div class="sidebar-item active">
+                        <i class="fas fa-plus-circle"></i> Add/Remove DB
+                    </div>
+                    <div class="sidebar-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-8 main-content">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold gradient-text">Manage Databases</h1>
+                    <p class="text-gray-500">Add new databases or remove existing ones</p>
+                </div>
+                <a href="admin.html" class="submit-btn view">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </header>
+
+            <!-- Tabs -->
+            <div class="flex gap-2 mb-0">
+                <button class="tab-btn active" onclick="switchTab('add')">
+                    <i class="fas fa-plus mr-2"></i>Add Database
+                </button>
+                <button class="tab-btn" onclick="switchTab('remove')">
+                    <i class="fas fa-trash mr-2"></i>Remove Database
+                </button>
+            </div>
+
+            <!-- Add Database Tab -->
+            <div id="add-tab" class="tab-content active">
+                <div class="form-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-database text-green-500 mr-2"></i>Add New Database
+                    </h3>
+                    <form onsubmit="handleAddDatabase(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">Database Name *</label>
+                                <input type="text" id="db-name" class="form-input" placeholder="e.g., PubMed Central" required>
+                            </div>
+                            <div>
+                                <label class="form-label">Database URL *</label>
+                                <input type="url" id="db-url" class="form-input" placeholder="https://example.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="form-label">University *</label>
+                                <select id="db-university" class="form-input" required>
+                                    <option value="">Select University</option>
+                                    <option value="Bayero University Kano">Bayero University Kano</option>
+                                    <option value="Northwest University">Northwest University</option>
+                                    <option value="Khairun University">Khairun University</option>
+                                    <option value="All Universities">All Universities</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label">Category *</label>
+                                <select id="db-category" class="form-input" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Medicine">Medicine</option>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Agriculture">Agriculture</option>
+                                    <option value="Environment">Environment</option>
+                                    <option value="Social Sciences">Social Sciences</option>
+                                    <option value="Economics">Economics</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Journals">Journals</option>
+                                    <option value="Books">Books</option>
+                                    <option value="Search Engine">Search Engine</option>
+                                    <option value="Multidisciplinary">Multidisciplinary</option>
+                                    <option value="African Research">African Research</option>
+                                    <option value="Health">Health</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="form-label">Description *</label>
+                            <textarea id="db-description" class="form-input" rows="3" placeholder="Brief description of the database..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn add">
+                            <i class="fas fa-plus"></i> Add Database
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Remove Database Tab -->
+            <div id="remove-tab" class="tab-content">
+                <div class="form-card">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">
+                        <i class="fas fa-trash text-red-500 mr-2"></i>Remove Database
+                    </h3>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Search Database</label>
+                        <input type="text" id="search-db" class="form-input" placeholder="Search by name..." oninput="filterDatabases()">
+                    </div>
+                    
+                    <div id="database-list" class="space-y-3 max-h-96 overflow-y-auto">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div id="no-db-message" class="text-center py-8 text-gray-500 hidden">
+                        <i class="fas fa-database text-4xl mb-4 text-gray-300"></i>
+                        <p>No databases found.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script>
+        let allDatabases = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('adminLoggedIn')) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            loadDatabases();
+            
+            // Check if URL has #remove hash
+            if (window.location.hash === '#remove') {
+                switchTab('remove');
+            }
+        });
+
+        function loadDatabases() {
+            allDatabases = JSON.parse(localStorage.getItem('databases')) || getDefaultDatabases();
+            renderDatabaseList(allDatabases);
+        }
+
+        function getDefaultDatabases() {
+            return [
+                { name: "JSTOR", url: "https://www.jstor.org/open", university: "Bayero University Kano", category: "Multidisciplinary", description: "Digital library of academic journals" },
+                { name: "AJOL", url: "https://www.ajol.info", university: "Bayero University Kano", category: "African Research", description: "African Journals Online" },
+                { name: "Taylor & Francis", url: "https://www.tandfonline.com/openaccess", university: "Bayero University Kano", category: "Multidisciplinary", description: "Open access journals" },
+                { name: "Wiley", url: "https://onlinelibrary.wiley.com", university: "Bayero University Kano", category: "Multidisciplinary", description: "Research articles from Wiley" },
+                { name: "Springer Open", url: "https://link.springer.com/open-access", university: "Bayero University Kano", category: "Science", description: "Open access journals from Springer" },
+                { name: "ScienceOpen", url: "https://www.scienceopen.com", university: "Bayero University Kano", category: "Science", description: "Research and publishing network" },
+                { name: "Open Access Library", url: "https://www.oalib.com", university: "Bayero University Kano", category: "Multidisciplinary", description: "Free access to academic articles" },
+                { name: "Oxford Academic", url: "https://academic.oup.com/journals/pages/open_access", university: "Bayero University Kano", category: "Multidisciplinary", description: "Oxford University Press open access" },
+                { name: "MDPI", url: "https://www.mdpi.com", university: "Bayero University Kano", category: "Science", description: "Open access scientific journals" },
+                { name: "DOAJ", url: "https://doaj.org", university: "Bayero University Kano", category: "Journals", description: "Directory of Open Access Journals" },
+                { name: "HINARI", url: "https://www.who.int/hinari/en", university: "Northwest University", category: "Health", description: "Health InterNetwork Access to Research Initiative" },
+                { name: "OARE", url: "https://www.unep.org/oare", university: "Northwest University", category: "Environment", description: "Online Access to Research in the Environment" },
+                { name: "AGORA", url: "https://www.fao.org/agora/en", university: "Northwest University", category: "Agriculture", description: "Access to Global Online Research in Agriculture" },
+                { name: "ARDI", url: "https://www.wipo.int/ardi/en", university: "Northwest University", category: "Technology", description: "Access to Research for Development and Innovation" },
+                { name: "JSTOR", url: "https://www.jstor.org/open", university: "Northwest University", category: "Multidisciplinary", description: "Digital library of academic journals" },
+            ];
+        }
+
+        function renderDatabaseList(databases) {
+            const container = document.getElementById('database-list');
+            const noDbMsg = document.getElementById('no-db-message');
+            
+            container.innerHTML = '';
+            
+            if (databases.length === 0) {
+                noDbMsg.classList.remove('hidden');
+                return;
+            }
+            
+            noDbMsg.classList.add('hidden');
+            
+            databases.forEach((db, index) => {
+                const item = document.createElement('div');
+                item.className = 'database-item';
+                item.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-database text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">${db.name}</div>
+                            <div class="text-sm text-gray-500">${db.university} | ${db.category}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="${db.url}" target="_blank" class="action-btn view text-sm">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <button onclick="removeDatabase(${index})" class="action-btn remove text-sm">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function filterDatabases() {
+            const query = document.getElementById('search-db').value.toLowerCase();
+            const filtered = allDatabases.filter(db => 
+                db.name.toLowerCase().includes(query) ||
+                db.university.toLowerCase().includes(query) ||
+                db.category.toLowerCase().includes(query)
+            );
+            renderDatabaseList(filtered);
+        }
+
+        function handleAddDatabase(e) {
+            e.preventDefault();
+            
+            const newDb = {
+                name: document.getElementById('db-name').value,
+                url: document.getElementById('db-url').value,
+                university: document.getElementById('db-university').value,
+                category: document.getElementById('db-category').value,
+                description: document.getElementById('db-description').value
+            };
+            
+            // Add to databases
+            allDatabases.push(newDb);
+            localStorage.setItem('databases', JSON.stringify(allDatabases));
+            
+            // Update stats
+            let stats = JSON.parse(localStorage.getItem('portalStats')) || { totalDatabases: 0, activeUsers: 1, totalSearches: 0, totalDownloads: 0 };
+            stats.totalDatabases = allDatabases.length;
+            localStorage.setItem('portalStats', JSON.stringify(stats));
+            
+            showNotification(`Database "${newDb.name}" added successfully!`, 'success');
+            e.target.reset();
+        }
+
+        function removeDatabase(index) {
+            if (confirm('Are you sure you want to remove this database?')) {
+                const dbName = allDatabases[index].name;
+                allDatabases.splice(index, 1);
+                localStorage.setItem('databases', JSON.stringify(allDatabases));
+                
+                // Update stats
+                let stats = JSON.parse(localStorage.getItem('portalStats')) || { totalDatabases: 0, activeUsers: 1, totalSearches: 0, totalDownloads: 0 };
+                stats.totalDatabases = allDatabases.length;
+                localStorage.setItem('portalStats', JSON.stringify(stats));
+                
+                renderDatabaseList(allDatabases);
+                showNotification(`Database "${dbName}" removed successfully!`, 'success');
+            }
+        }
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUsername');
+            window.location.href = 'index.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'} mr-3"></i><span>${message}</span></div>`;
+            container.appendChild(notification);
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Open Access Databases - Kano State University Libraries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.7) 0%, rgba(102, 126, 234, 0.75) 50%, rgba(118, 75, 162, 0.8) 100%),
+                        url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Decorative Menu Bar Buttons */
+        .menu-btn {
+            position: relative;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .menu-btn:hover::before { left: 100%; }
+        
+        .menu-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-btn.active {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Home Button - Blue Gradient */
+        .menu-btn-home {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        .menu-btn-home:hover {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        }
+        
+        /* Databases Button - Green Gradient */
+        .menu-btn-db {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+        .menu-btn-db:hover {
+            background: linear-gradient(135deg, #38f9d7 0%, #43e97b 100%);
+        }
+        
+        /* Registration Button - Purple Gradient */
+        .menu-btn-reg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .menu-btn-reg:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        /* Admin Button - Orange/Red Gradient */
+        .menu-btn-admin {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .menu-btn-admin:hover {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        }
+        
+        .logout-btn {
+            background: linear-gradient(135deg, #eb3349, #f45c43);
+            color: white;
+        }
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #f45c43, #eb3349);
+        }
+        
+        /* Database Card Styling */
+        .database-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .database-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .database-category {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+        
+        .free-access-badge {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+        }
+        
+        .open-access-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1a365d, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: #4a5568;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .search-container {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 1.1rem 1.5rem 1.1rem 3.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover { transform: translateY(-50%) scale(1.05); }
+        
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .category-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .database-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .database-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            pointer-events: none;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 0.6; }
+        }
+        
+        .scroll-reveal { opacity: 0; transform: translateY(30px); }
+        .scroll-reveal.revealed { opacity: 1; transform: translateY(0); transition: all 0.6s ease; }
+        
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .notification.show { transform: translateX(0); }
+        .notification.success { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .notification.error { background: linear-gradient(135deg, #eb3349, #f45c43); }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+        
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover { color: #333; }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #f093fb, #f7971e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: textGradient 3s ease infinite;
+        }
+        
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn { padding: 0.7rem 1.2rem; font-size: 0.85rem; }
+            .section-title { font-size: 1.8rem; }
+            .search-container { margin-bottom: 2rem; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Floating Particles -->
+    <div class="particle" style="width: 20px; height: 20px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="width: 15px; height: 15px; top: 30%; left: 80%; animation-delay: 2s;"></div>
+    <div class="particle" style="width: 25px; height: 25px; top: 60%; left: 20%; animation-delay: 4s;"></div>
+    <div class="particle" style="width: 18px; height: 18px; top: 80%; left: 70%; animation-delay: 6s;"></div>
+
+    <!-- Decorative Menu Bar -->
+    <nav class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-lg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-600 via-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-university text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold gradient-text">PIOADs</span>
+                        <p class="text-xs text-gray-500">Integrated Open Access Databases Platform</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu Buttons -->
+                <div class="hidden md:flex items-center space-x-4" id="desktop-menu">
+                    <a href="index.html" class="menu-btn menu-btn-home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="databases.html" class="menu-btn menu-btn-db">
+                        <i class="fas fa-database"></i> University Databases
+                    </a>
+                    <a href="general-databases.html" class="menu-btn menu-btn-db active">
+                        <i class="fas fa-globe"></i> General Databases
+                    </a>
+                    <button onclick="openModal('register-modal')" class="menu-btn menu-btn-reg" id="nav-register-btn">
+                        <i class="fas fa-user-plus"></i> User Registration
+                    </button>
+                    <button onclick="openModal('admin-login-modal')" class="menu-btn menu-btn-admin" id="nav-admin-btn">
+                        <i class="fas fa-lock"></i> Admin
+                    </button>
+                    <a href="admin.html" class="menu-btn menu-btn-admin hidden" id="nav-admin-panel-btn">
+                        <i class="fas fa-cog"></i> Admin Panel
+                    </a>
+                    <button onclick="logout()" class="menu-btn logout-btn hidden" id="nav-logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-600 text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 py-4">
+            <div class="space-y-3" id="mobile-menu-items">
+                <a href="index.html" class="block w-full menu-btn menu-btn-home justify-center">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="databases.html" class="block w-full menu-btn menu-btn-db justify-center">
+                    <i class="fas fa-database"></i> University Databases
+                </a>
+                <a href="general-databases.html" class="block w-full menu-btn menu-btn-db justify-center">
+                    <i class="fas fa-globe"></i> General Databases
+                </a>
+                <button onclick="openModal('register-modal'); toggleMobileMenu();" class="block w-full menu-btn menu-btn-reg justify-center" id="mobile-register-btn">
+                    <i class="fas fa-user-plus"></i> User Registration
+                </button>
+                <button onclick="openModal('admin-login-modal'); toggleMobileMenu();" class="block w-full menu-btn menu-btn-admin justify-center" id="mobile-admin-btn">
+                    <i class="fas fa-lock"></i> Admin
+                </button>
+                <a href="admin.html" class="block w-full menu-btn menu-btn-admin justify-center hidden" id="mobile-admin-panel-btn">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </a>
+                <button onclick="logout()" class="block w-full menu-btn logout-btn justify-center hidden" id="mobile-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-[60vh] flex items-center pt-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <div class="scroll-reveal">
+                    <span class="inline-block px-6 py-2 bg-white/30 backdrop-blur rounded-full text-white text-sm font-medium mb-6">
+                        <i class="fas fa-globe-americas mr-2"></i>Global Academic Resources
+                    </span>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">
+                        General Open Access<br>
+                        <span class="bg-gradient-to-r from-yellow-300 via-green-300 to-cyan-300 bg-clip-text text-transparent">
+                            Databases
+                        </span>
+                    </h1>
+                    <p class="text-xl text-white/95 max-w-3xl mx-auto mb-8 drop-shadow-md">
+                        Explore a comprehensive collection of free, open access databases from around the world. 
+                        Access millions of academic resources across all disciplines.
+                    </p>
+                    
+                    <!-- Search Interface -->
+                    <div class="search-container scroll-reveal">
+                        <i class="fas fa-search absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                        <input type="text" id="global-search" class="search-input" 
+                               placeholder="Search databases by name, category, description, or content...">
+                        <button class="search-btn" onclick="performSearch()">
+                            <i class="fas fa-search mr-2"></i>Search
+                        </button>
+                    </div>
+                    
+                    <!-- Statistics - Added mb-8 for distinct gap -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto scroll-reveal mt-12 mb-8">
+                        <div class="stats-card">
+                            <div class="text-3xl font-bold text-purple-600 mb-2" id="total-databases">50+</div>
+                            <div class="text-sm text-gray-600"><i class="fas fa-database mr-1"></i>Databases</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="text-3xl font-bold text-green-600 mb-2">100%</div>
+                            <div class="text-sm text-gray-600"><i class="fas fa-lock-open mr-1"></i>Free Access</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">30+</div>
+                            <div class="text-sm text-gray-600"><i class="fas fa-graduation-cap mr-1"></i>Categories</div>
+                        </div>
+                        <div class="stats-card">
+                            <div class="text-3xl font-bold text-orange-600 mb-2">Global</div>
+                            <div class="text-sm text-gray-600"><i class="fas fa-globe mr-1"></i>Coverage</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Databases Section -->
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Category Filters -->
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">All Databases</button>
+                <button class="category-btn" data-category="multidisciplinary">Multi-Subject</button>
+                <button class="category-btn" data-category="science">Science</button>
+                <button class="category-btn" data-category="medicine">Medicine</button>
+                <button class="category-btn" data-category="humanities">Humanities</button>
+                <button class="category-btn" data-category="social">Social Sciences</button>
+                <button class="category-btn" data-category="library">Library Science</button>
+                <button class="category-btn" data-category="data">Data Sets</button>
+                <button class="category-btn" data-category="books">E-Books</button>
+            </div>
+
+            <!-- Database Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="databases-container">
+                <!-- Database cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 via-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-university text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold">Kano Libraries</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Providing access to global open access databases for academic excellence and research.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="databases.html" class="hover:text-white transition-colors">University Databases</a></li>
+                        <li><a href="general-databases.html" class="hover:text-white transition-colors">General Databases</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">User Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Research Tips</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Citation Tools</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i>info@kanolibraries.edu.ng</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Kano State, Nigeria</li>
+                        <li><i class="fas fa-phone mr-2"></i>+234 800 000 0000</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 text-sm">
+                    © 2024 Kano State University Libraries. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Registration Modal -->
+    <div id="register-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close" onclick="closeModal('register-modal')"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-plus text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">User Registration</h3>
+                <p class="text-gray-500">Join our academic community</p>
+            </div>
+            <form onsubmit="handleUserRegistration(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="reg-name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="your@email.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">University</label>
+                    <select id="reg-university" class="form-input" required>
+                        <option value="">Select your university</option>
+                        <option value="Bayero University Kano">Bayero University Kano</option>
+                        <option value="Northwest University">Northwest University</option>
+                        <option value="Khairun University">Khairun University</option>
+                        <option value="MAAUN University">MAAUN University</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                    <select id="reg-status" class="form-input" required>
+                        <option value="">Select your status</option>
+                        <option value="Student">Student</option>
+                        <option value="Staff">Staff</option>
+                        <option value="Researcher">Researcher</option>
+                        <option value="Visitor">Visitor</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    <i class="fas fa-user-plus mr-2"></i>Register
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="modal-close" onclick="closeModal('admin-login-modal')"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-600 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-lock text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Admin Login</h3>
+                <p class="text-gray-500">Administrator Access Only</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="admin-username" class="form-input" placeholder="Enter username" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="admin-password" class="form-input" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login as Admin
+                </button>
+            </form>
+            <div class="mt-4 p-3 bg-yellow-50 rounded-lg">
+                <p class="text-xs text-yellow-700 text-center">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Default: admin / admin123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script>
+        // Database Data - Added 3 Library Science databases with full content
+        const databases = [
+            // Library and Information Science Databases - NEW
+            {
+                name: "Library Philosophy and Practice (LPP)",
+                url: "https://digitalcommons.unl.edu/libphilprac/",
+                category: "library",
+                description: "Library Philosophy and Practice (LPP) is a peer-reviewed, open access electronic journal that publishes articles exploring the connection between library practice and the philosophy and theory behind it. Covers all areas of library and information science including academic librarianship, digital libraries, information literacy, collection development, and library management.",
+                fullContent: "Library Philosophy and Practice (LPP) is a peer-reviewed, open access electronic journal published by the University of Nebraska - Lincoln. It explores the connection between library practice and the philosophy and theory behind it. The journal covers all areas of library and information science including academic librarianship, digital libraries, information literacy, collection development, cataloging, reference services, and library management. LPP is indexed in Scopus and accepts submissions from researchers worldwide.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "Journal of Librarianship and Scholarly Communication",
+                url: "https://www.iastatedigitalpress.com/jlsc/",
+                category: "library",
+                description: "The Journal of Librarianship and Scholarly Communication (JLSC) is an open access, peer-reviewed journal focused on the publication and dissemination of scholarship related to all aspects of librarianship and scholarly communication, with an emphasis on the intersection of the two.",
+                fullContent: "The Journal of Librarianship and Scholarly Communication (JLSC) is an open access, peer-reviewed journal published by Iowa State University Digital Press. It focuses on the publication and dissemination of scholarship related to all aspects of librarianship and scholarly communication, with an emphasis on the intersection of the two. Topics include open access, digital preservation, research data management, scholarly publishing, institutional repositories, and the changing role of academic libraries in the digital age.",
+                icon: "fas fa-chart-line",
+                freeContent: true
+            },
+            {
+                name: "In the Library with the Lead Pipe",
+                url: "https://www.inthelibrarywiththeleadpipe.org/",
+                category: "library",
+                description: "In the Library with the Lead Pipe is an open access, peer-reviewed journal published by an international group of librarians. It features in-depth articles about library issues, evidence-based practice, and innovative approaches to library services, with a focus on critical thinking and practical applications.",
+                fullContent: "In the Library with the Lead Pipe is an open access, peer-reviewed journal published by an international group of librarians. It features in-depth articles about library issues, evidence-based practice, and innovative approaches to library services. The journal emphasizes critical thinking and practical applications in academic and public libraries. Topics include library instruction, assessment, diversity and inclusion, technology implementation, library management, and user experience. All articles are freely available under Creative Commons licenses.",
+                icon: "fas fa-pipe",
+                freeContent: true
+            },
+            
+            // Academic Journals
+            {
+                name: "Academic Journals",
+                url: "https://academicjournals.org",
+                category: "multidisciplinary",
+                description: "Multi-Subject Database: Academic Journals is a broad-based publisher of peer-reviewed open access journals. Academic Journals currently publishes 111 open access journals covering art and humanities, engineering, medical science, social sciences, biological sciences, physical sciences and agricultural sciences.",
+                fullContent: "Academic Journals is a broad-based publisher of peer-reviewed open access journals. The publisher currently publishes 111 open access journals covering art and humanities, engineering, medical science, social sciences, biological sciences, physical sciences and agricultural sciences. All journals are free to read and download. The publisher operates a rigorous peer-review process and is committed to the principles of open science.",
+                icon: "fas fa-book-open",
+                freeContent: true
+            },
+            {
+                name: "African Journal Archive",
+                url: "https://www.ajarchive.org",
+                category: "humanities",
+                description: "The African Journal Archive (AJA) is a Sabinet Gateway project in conjunction with the Carnegie Corporation that is making African research accessible to the whole world. The archive includes searchable collections of journal articles that have been digitized back to the earliest issues, a valuable resource for local and international libraries.",
+                fullContent: "The African Journal Archive (AJA) is a Sabinet Gateway project in conjunction with the Carnegie Corporation that is making African research accessible to the whole world. The archive includes searchable collections of journal articles that have been digitized back to the earliest issues. It covers a wide range of subjects including humanities, social sciences, science, and medicine. This is a valuable resource for local and international libraries and researchers studying Africa.",
+                icon: "fas fa-archive",
+                freeContent: true
+            },
+            {
+                name: "AgEcon",
+                url: "https://ageconsearch.umn.edu",
+                category: "social",
+                description: "Agriculture/Economics; AgEcon Search is a free-to-user Web site that contains the full text of working papers, conference papers and journal articles in applied economics, including the subtopics of agricultural, consumer, energy, environmental, and resource economics. Contributors include academic institutions, government agencies, professional associations, and non-government organizations.",
+                fullContent: "AgEcon Search is a free-to-user Web site that contains the full text of working papers, conference papers and journal articles in applied economics. It covers agricultural, consumer, energy, environmental, and resource economics. Contributors include academic institutions, government agencies, professional associations, and non-government organizations. The repository contains over 200,000 full-text documents and adds approximately 6,000 new documents annually.",
+                icon: "fas fa-seedling",
+                freeContent: true
+            },
+            {
+                name: "Agriknowledge",
+                url: "https://agriknowledge.org",
+                category: "science",
+                description: "Agriculture; Agriknowledge provides access to key information for agricultural development. Currently, over 800 documents produced in conjunction with programs and projects sponsored by the Bill & Melinda Gates Foundation (BMGF), the Ethiopian Agricultural Transformation Agency (ATA), and the Alliance for a Green Revolution in Africa (AGRA) are available through Agriknowledge.",
+                fullContent: "Agriknowledge provides access to key information for agricultural development. Currently, over 800 documents produced in conjunction with programs and projects sponsored by the Bill & Melinda Gates Foundation (BMGF), the Ethiopian Agricultural Transformation Agency (ATA), and the Alliance for a Green Revolution in Africa (AGRA) are available. The repository includes technical reports, research papers, policy briefs, and case studies focused on improving agricultural productivity in developing countries.",
+                icon: "fas fa-tractor",
+                freeContent: true
+            },
+            {
+                name: "American Mathematical Society AMS Open Math Notes",
+                url: "https://www.ams.org/open-math-notes",
+                category: "science",
+                description: "A repository of freely downloadable mathematical works in progress hosted by the American Mathematical Society as a service to researchers, teachers and students.",
+                fullContent: "A repository of freely downloadable mathematical works in progress hosted by the American Mathematical Society as a service to researchers, teachers and students. The collection includes lecture notes, classroom materials, and draft manuscripts covering all areas of pure and applied mathematics. All content is peer-reviewed and freely available for educational use.",
+                icon: "fas fa-square-root-alt",
+                freeContent: true
+            },
+            {
+                name: "ArchiveGrid",
+                url: "https://researchworks.oclc.org/archivegrid",
+                category: "humanities",
+                description: "Archive Directory; ArchiveGrid includes over four million records describing archival materials, bringing together information about historical documents, personal papers, family histories, and more. With over 1,000 different archival institutions represented, ArchiveGrid helps researchers looking for primary source materials held in archives, libraries, museums and historical societies.",
+                fullContent: "ArchiveGrid includes over four million records describing archival materials, bringing together information about historical documents, personal papers, family histories, and more. With over 1,000 different archival institutions represented, ArchiveGrid helps researchers looking for primary source materials held in archives, libraries, museums and historical societies. The database is searchable by keyword, subject, location, and institution.",
+                icon: "fas fa-archive",
+                freeContent: true
+            },
+            {
+                name: "Bentham Open",
+                url: "https://benthamopen.com",
+                category: "science",
+                description: "Science; BENTHAM OPEN publishes a number of peer-reviewed open access journals. These free-to-view online journals cover all major disciplines of science, technology, medicine and social sciences.",
+                fullContent: "BENTHAM OPEN publishes a number of peer-reviewed open access journals. These free-to-view online journals cover all major disciplines of science, technology, medicine and social sciences. The publisher offers over 100 open access journals with no subscription fees. All articles are immediately and permanently free to read and download.",
+                icon: "fas fa-flask",
+                freeContent: true
+            },
+            {
+                name: "BioMed Central",
+                url: "https://www.biomedcentral.com",
+                category: "medicine",
+                description: "Scientific Research; Free access to the highly rated journals published by BioMed Central.",
+                fullContent: "BioMed Central is an open access publisher of peer-reviewed biomedical journals. Free access to the highly rated journals published by BioMed Central. The portfolio includes over 250 journals covering all areas of biology, medicine, and health research. BioMed Central was the first commercial open access publisher and remains a leader in the field.",
+                icon: "fas fa-dna",
+                freeContent: true
+            },
+            {
+                name: "BioOne Open Access",
+                url: "https://bioone.org",
+                category: "science",
+                description: "These journals cover a wide variety of subject areas, including plant sciences, zoology, paleontology, and entomology.",
+                fullContent: "BioOne Open Access journals cover a wide variety of subject areas, including plant sciences, zoology, paleontology, and entomology. The platform provides access to over 200 peer-reviewed journals from more than 150 publishers. All open access content is freely available without subscription.",
+                icon: "fas fa-leaf",
+                freeContent: true
+            },
+            {
+                name: "Bloomsbury Collections",
+                url: "https://www.bloomsburycollections.com",
+                category: "multidisciplinary",
+                description: "Multi-Subject; monographs from Bloomsbury's interdisciplinary Open Content programme, in subject areas such as politics and development studies, including titles from the Globalizing Sport Studies and 'What Is?' Research Methods series.",
+                fullContent: "Bloomsbury Collections provides monographs from Bloomsbury's interdisciplinary Open Content programme, in subject areas such as politics and development studies. The collection includes titles from the Globalizing Sport Studies and 'What Is?' Research Methods series. All open access books are peer-reviewed and freely available to read online or download as PDF.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "BMJ Open",
+                url: "https://bmjopen.bmj.com",
+                category: "medicine",
+                description: "Medical; BMJ Open is an online, open access journal, dedicated to publishing medical research from all disciplines and therapeutic areas. The journal publishes all research study types, from study protocols to phase I trials to meta-analyses.",
+                fullContent: "BMJ Open is an online, open access journal, dedicated to publishing medical research from all disciplines and therapeutic areas. The journal publishes all research study types, from study protocols to phase I trials to meta-analyses. BMJ Open is part of the BMJ Publishing Group and is indexed in PubMed, Scopus, and Web of Science. All articles are published under Creative Commons licenses.",
+                icon: "fas fa-heartbeat",
+                freeContent: true
+            },
+            {
+                name: "Cambridge University Press Open",
+                url: "https://www.cambridge.org/core/what-we-publish/open-access",
+                category: "multidisciplinary",
+                description: "We publish a number of Gold OA journals and books and work with publishing partners such as learned societies to develop OA in different communities.",
+                fullContent: "Cambridge University Press publishes a number of Gold OA journals and books and work with publishing partners such as learned societies to develop OA in different communities. Their open access program includes over 100 fully open access journals and hundreds of open access books across all disciplines. All content is freely available and permanently archived.",
+                icon: "fas fa-university",
+                freeContent: true
+            },
+            {
+                name: "Chronicling America",
+                url: "https://chroniclingamerica.loc.gov",
+                category: "humanities",
+                description: "American History; Chronicling America is a Website providing access to information about historic newspapers and select digitized newspaper pages, and is produced by the National Digital Newspaper Program.",
+                fullContent: "Chronicling America is a Website providing access to information about historic newspapers and select digitized newspaper pages, and is produced by the National Digital Newspaper Program. The site contains millions of digitized newspaper pages from 1777-1963. It also provides a directory of newspapers published in the United States since 1690. All content is freely available and searchable.",
+                icon: "fas fa-newspaper",
+                freeContent: true
+            },
+            {
+                name: "CiteSeerX",
+                url: "https://citeseerx.ist.psu.edu",
+                category: "science",
+                description: "Computer/Information Science; CiteSeer was a public search engine and digital library for scientific and academic papers, primarily in the fields of computer and information science, that has been replaced by CiteSeerX.",
+                fullContent: "CiteSeerX is a public search engine and digital library for scientific and academic papers, primarily in the fields of computer and information science. The system contains over 10 million documents and is one of the largest academic search engines in computer science. It provides autonomous citation indexing, full-text indexing, and related document recommendations.",
+                icon: "fas fa-laptop-code",
+                freeContent: true
+            },
+            {
+                name: "Congress.gov",
+                url: "https://www.congress.gov",
+                category: "social",
+                description: "Law; Search U.S. legislative information (bills, public laws, treaties, and more).",
+                fullContent: "Congress.gov provides search of U.S. legislative information including bills, public laws, treaties, and more. The site is the official source for federal legislative information and is maintained by the Library of Congress. It includes bill summaries and status, Congressional Record, committee reports, and presidential nominations.",
+                icon: "fas fa-balance-scale",
+                freeContent: true
+            },
+            {
+                name: "DATA.GOV",
+                url: "https://www.data.gov",
+                category: "data",
+                description: "Data sets; Data.gov is managed and hosted by the U.S. General Services Administration, Office of Citizen Services and Innovative Technologies. 182,131 datasets available as of 06/2016.",
+                fullContent: "Data.gov is managed and hosted by the U.S. General Services Administration, Office of Citizen Services and Innovative Technologies. Over 200,000 datasets are now available covering topics including agriculture, climate, education, energy, finance, health, and science. The platform serves as a central repository for U.S. government open data and is part of the global open data movement.",
+                icon: "fas fa-database",
+                freeContent: true
+            },
+            {
+                name: "Directory of Open Access Books",
+                url: "https://www.doabooks.org",
+                category: "books",
+                description: "Multi-Subject; Provides access to e-books on various subjects.",
+                fullContent: "The Directory of Open Access Books provides access to peer-reviewed open access e-books on various subjects. DOAB is a discovery service for open access books published by academic publishers. The directory includes over 50,000 academic peer-reviewed books from more than 300 publishers. All books are freely available in full text.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "Directory of Open Access Journals (DOAJ)",
+                url: "https://doaj.org",
+                category: "multidisciplinary",
+                description: "Multi-Subject; DOAJ is an online directory that indexes and provides access to high quality, open access, peer-reviewed journals.",
+                fullContent: "DOAJ is an online directory that indexes and provides access to high quality, open access, peer-reviewed journals across all disciplines. The directory contains over 17,000 peer-reviewed open access journals covering all areas of science, technology, medicine, social sciences, and humanities. All journals in DOAJ are free to access and meet high quality standards.",
+                icon: "fas fa-journal-whills",
+                freeContent: true
+            },
+            {
+                name: "Dove Press Journals",
+                url: "https://www.dovepress.com",
+                category: "medicine",
+                description: "Scientific and Medical Research; Dove Medical Press Ltd is a privately held UK company specializing in the publication of Open Access peer-reviewed journals across the broad spectrum of science, technology and especially medicine.",
+                fullContent: "Dove Medical Press specializes in the publication of Open Access peer-reviewed journals across the broad spectrum of science, technology and especially medicine. The publisher offers over 100 open access journals covering clinical medicine, pharmacology, and life sciences. All articles are freely available and indexed in major databases including PubMed and Scopus.",
+                icon: "fas fa-stethoscope",
+                freeContent: true
+            },
+            {
+                name: "Early Journal Content- JSTOR",
+                url: "https://www.jstor.org/early-journal-content",
+                category: "multidisciplinary",
+                description: "On September 6, 2011, we made journal content in JSTOR published prior to 1923 in the United States and prior to 1870 elsewhere freely available to anyone, anywhere in the world.",
+                fullContent: "JSTOR makes journal content published prior to 1923 in the United States and prior to 1870 elsewhere freely available to anyone, anywhere in the world. This collection includes over 500,000 articles from more than 200 journals. Subjects include history, political science, economics, philosophy, literature, and art history. All content is fully searchable and freely downloadable.",
+                icon: "fas fa-history",
+                freeContent: true
+            },
+            {
+                name: "Elsevier Science Open Access Journals",
+                url: "https://www.elsevier.com/open-access",
+                category: "science",
+                description: "All articles in open access journals which are published by Elsevier have undergone peer review and upon acceptance are immediately and permanently free for everyone to read and download.",
+                fullContent: "All articles in open access journals published by Elsevier have undergone peer review and upon acceptance are immediately and permanently free for everyone to read and download. Elsevier publishes over 600 fully open access journals and offers open access options across its subscription journals. Subjects cover all areas of science, technology, medicine, and social sciences.",
+                icon: "fas fa-microscope",
+                freeContent: true
+            },
+            {
+                name: "European Views of the Americas: 1493-1750",
+                url: "https://www.ebsco.com/products/research-databases/european-views-americas-1493-1750",
+                category: "humanities",
+                description: "History-Bibliography; This new bibliographic database is a valuable index for libraries, scholars and individuals interested in European works that relate to the Americas.",
+                fullContent: "This bibliographic database is a valuable index for libraries, scholars and individuals interested in European works that relate to the Americas from 1493-1750. It contains more than 32,000 records and covers the history of European exploration, portrayals of Native American peoples, and the early colonization of the Americas. Based on the authoritative bibliography 'European Americana.'",
+                icon: "fas fa-globe-europe",
+                freeContent: true
+            },
+            {
+                name: "Gallup",
+                url: "https://www.gallup.com",
+                category: "social",
+                description: "Polls on Current Topics; Polls on topics such as: Daily News, Politics, Economy, Wellbeing, World News.",
+                fullContent: "Gallup provides polls on current topics such as: Daily News, Politics, Economy, Wellbeing, World News. The organization has been conducting public opinion polls since 1935. Many Gallup poll results and datasets are freely available on their website, providing valuable data for social science research.",
+                icon: "fas fa-chart-bar",
+                freeContent: true
+            },
+            {
+                name: "Google Public Data Explorer",
+                url: "https://www.google.com/publicdata/directory",
+                category: "data",
+                description: "Data sets; Google's Public Data Explorer provides public data and forecasts from a range of international organizations and academic institutions including the World Bank, OECD, Eurostat and the University of Denver.",
+                fullContent: "Google's Public Data Explorer provides public data and forecasts from a range of international organizations and academic institutions including the World Bank, OECD, Eurostat and the University of Denver. The platform makes large datasets easy to explore, visualize and communicate. Users can create interactive charts and graphs that can be embedded in websites or shared.",
+                icon: "fas fa-chart-line",
+                freeContent: true
+            },
+            {
+                name: "Gutenberg Project",
+                url: "https://www.gutenberg.org",
+                category: "books",
+                description: "Access to over 50,000 free ebooks.",
+                fullContent: "Project Gutenberg offers over 60,000 free e-books: choose among free epub books, free kindle books, download them or read them online. The collection consists primarily of public domain works of literature. It is the oldest digital library and a pioneer of open access publishing.",
+                icon: "fas fa-book-reader",
+                freeContent: true
+            },
+            {
+                name: "Hindawi Publishing Corporation",
+                url: "https://www.hindawi.com",
+                category: "science",
+                description: "Science & Technology; Hindawi publishes 405 peer-reviewed, open access journals covering all areas of Science, Technology, and Medicine, as well as several areas of Social Sciences.",
+                fullContent: "Hindawi publishes 405 peer-reviewed, open access journals covering all areas of Science, Technology, and Medicine, as well as several areas of Social Sciences. Hindawi was one of the first publishers to adopt fully open access model and is now one of the largest open access publishers. All Hindawi journals are indexed in major databases and all articles are freely available.",
+                icon: "fas fa-atom",
+                freeContent: true
+            },
+            {
+                name: "InTech Books",
+                url: "https://www.intechopen.com/books",
+                category: "books",
+                description: "STEM e-books; Hundreds of free Open Access Books in the fields of Science, Technology and Medicine containing thousands of research articles and academic papers.",
+                fullContent: "Hundreds of free Open Access Books in the fields of Science, Technology and Medicine containing thousands of research articles and academic papers. InTechOpen is one of the largest open access book publishers with over 5,000 books and 100,000 chapters. All content is peer-reviewed and freely available under Creative Commons licenses.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "InTech Journals",
+                url: "https://www.intechopen.com/journals",
+                category: "science",
+                description: "STEM Journals; The first Open Access robotics journal published in the STM field and indexed in ISI Thomson Reuters.",
+                fullContent: "InTech Journals includes the first Open Access robotics journal published in the STM field and indexed in ISI Thomson Reuters. The platform offers open access journals in science, engineering, and medicine. All articles are peer-reviewed and freely available.",
+                icon: "fas fa-robot",
+                freeContent: true
+            },
+            {
+                name: "LOADB (Listing of Open Access Databases)",
+                url: "https://loadb.org",
+                category: "multidisciplinary",
+                description: "The objective of Listing of Open Access DataBases (LOADB) is to create a web-enabled, linked, classified and categorized collection of Open Access Databases which one can access from a single portal.",
+                fullContent: "The objective of LOADB is to create a web-enabled, linked, classified and categorized collection of Open Access Databases which one can access from a single portal. LOADB indexes hundreds of open access databases across all academic disciplines. Each database entry includes description, subject classification, and direct access links.",
+                icon: "fas fa-list",
+                freeContent: true
+            },
+            {
+                name: "Making of America",
+                url: "https://moa.cit.cornell.edu/moa",
+                category: "humanities",
+                description: "American History; The Cornell University Library Making of America Collection is a digital library of primary sources in American social history from the antebellum period through reconstruction.",
+                fullContent: "The Cornell University Library Making of America Collection is a digital library of primary sources in American social history from the antebellum period through reconstruction. The collection contains approximately 10,000 books and 50,000 journal articles with 19th century imprints. Topics include education, psychology, American history, sociology, religion, and science and technology.",
+                icon: "fas fa-landmark",
+                freeContent: true
+            },
+            {
+                name: "Medknow",
+                url: "https://www.medknow.com",
+                category: "medicine",
+                description: "Medicine; The majority of our journals provide immediate free access to the full text of articles. Authors can self-archive their published articles.",
+                fullContent: "Medknow journals provide immediate free access to the full text of articles. Authors can self-archive their published articles. Medknow is a subsidiary of Wolters Kluwer and publishes over 400 open access journals, primarily in medicine and health sciences. Many of these journals are published in collaboration with Indian medical societies.",
+                icon: "fas fa-hospital",
+                freeContent: true
+            },
+            {
+                name: "National Bureau of Economic Research",
+                url: "https://www.nber.org",
+                category: "social",
+                description: "Economics; The National Bureau of Economic Research (NBER) is an American private nonprofit research organization committed to undertaking and disseminating unbiased economic research.",
+                fullContent: "The National Bureau of Economic Research (NBER) is an American private nonprofit research organization committed to undertaking and disseminating unbiased economic research. The NBER Working Paper series provides access to over 30,000 research papers in economics and related fields. All working papers are freely available for download one year after publication.",
+                icon: "fas fa-chart-line",
+                freeContent: true
+            },
+            {
+                name: "National Institutes of Health (NIH)",
+                url: "https://www.nih.gov",
+                category: "medicine",
+                description: "Medical; A part of the U.S. Department of Health and Human Services, NIH is the largest biomedical research agency in the world.",
+                fullContent: "A part of the U.S. Department of Health and Human Services, NIH is the largest biomedical research agency in the world. The NIH website provides access to thousands of health publications, research reports, and consumer health information. All NIH-funded research publications are required to be made publicly available through PubMed Central.",
+                icon: "fas fa-medkit",
+                freeContent: true
+            },
+            {
+                name: "Nationmaster",
+                url: "https://www.nationmaster.com",
+                category: "data",
+                description: "Stats; NationMaster is a vast compilation of data from hundreds of sources. Using the forms below, you can get maps and graphs on all kinds of statistics with ease.",
+                fullContent: "NationMaster is a vast compilation of data from hundreds of sources. You can get maps and graphs on all kinds of statistics with ease. The platform aggregates data from sources including the CIA World Factbook, United Nations, OECD, and World Bank. Users can compare countries across thousands of statistical indicators.",
+                icon: "fas fa-globe-americas",
+                freeContent: true
+            },
+            {
+                name: "NCBI Bookshelf",
+                url: "https://www.ncbi.nlm.nih.gov/books",
+                category: "medicine",
+                description: "Life Science & Healthcare; Bookshelf provides free online access to books and documents in life science and healthcare. Search, read, and discover.",
+                fullContent: "NCBI Bookshelf provides free online access to books and documents in life science and healthcare. Search, read, and discover. Bookshelf is a service of the National Library of Medicine and includes over 10,000 titles from leading biomedical publishers. Content includes textbooks, systematic reviews, and evidence-based practice guidelines.",
+                icon: "fas fa-book-medical",
+                freeContent: true
+            },
+            {
+                name: "New York Public Library Picture Collection",
+                url: "https://digitalcollections.nypl.org",
+                category: "humanities",
+                description: "Digital Images; Contains 30,000 high-resolution digital images taken from the New York Public Library's extensive collection of books, magazines, newspapers, photographs, and prints.",
+                fullContent: "Contains 30,000 high-resolution digital images taken from the New York Public Library's extensive collection of books, magazines, newspapers, photographs, and prints. The digital collections include over 900,000 items freely available online. Users can download high-resolution images for research and educational use.",
+                icon: "fas fa-images",
+                freeContent: true
+            },
+            {
+                name: "OAIster",
+                url: "https://oaister.worldcat.org",
+                category: "multidisciplinary",
+                description: "Digital Images; OAIster is a union catalog of millions of records representing open access resources that was built by harvesting from open access collections worldwide.",
+                fullContent: "OAIster is a union catalog of millions of records representing open access resources that was built by harvesting from open access collections worldwide. Now part of WorldCat, OAIster includes over 50 million records from more than 1,500 contributors. Content includes digitized books and articles, born-digital texts, audio files, images, movies, and datasets.",
+                icon: "fas fa-search",
+                freeContent: true
+            },
+            {
+                name: "OAPEN",
+                url: "https://www.oapen.org",
+                category: "humanities",
+                description: "Humanities & Social Sciences; The OAPEN Library contains freely accessible academic books, mainly in the area of humanities and social sciences.",
+                fullContent: "The OAPEN Library contains freely accessible academic books, mainly in the area of humanities and social sciences. OAPEN is a partnership of European university presses and research institutions. The platform hosts over 15,000 peer-reviewed open access books from leading academic publishers worldwide.",
+                icon: "fas fa-book-open",
+                freeContent: true
+            },
+            {
+                name: "Occupational Outlook Handbook",
+                url: "https://www.bls.gov/ooh",
+                category: "social",
+                description: "Dept. of Labor; Hosted by the Bureau of Labor Statistics of the U.S. Department of Labor this database provides information on a wide variety of occupations and includes educational requirements and job forecasts.",
+                fullContent: "Hosted by the Bureau of Labor Statistics of the U.S. Department of Labor, this database provides information on a wide variety of occupations and includes educational requirements and job forecasts. The OOH is a nationally recognized source of career information. It covers hundreds of occupations and is updated every two years.",
+                icon: "fas fa-briefcase",
+                freeContent: true
+            },
+            {
+                name: "Open Access Music Journals",
+                url: "https://libguides.lib.umich.edu/openaccess/music",
+                category: "humanities",
+                description: "Hosted by University of Michigan Library.",
+                fullContent: "Open Access Music Journals directory hosted by University of Michigan Library. This comprehensive guide lists over 100 peer-reviewed open access journals in musicology, music theory, ethnomusicology, and music education. Each journal is freely available online and most are indexed in major academic databases.",
+                icon: "fas fa-music",
+                freeContent: true
+            },
+            {
+                name: "Open Access Theses and Dissertations",
+                url: "https://oatd.org",
+                category: "multidisciplinary",
+                description: "Advanced research and scholarship. Theses and dissertations, free to find, free to use.",
+                fullContent: "OATD provides access to theses and dissertations from around the world, free to find, free to use. The database indexes over 5 million electronic theses and dissertations from more than 1,000 colleges, universities, and research institutions. All documents are freely available in full text.",
+                icon: "fas fa-graduation-cap",
+                freeContent: true
+            },
+            {
+                name: "Poetry Foundation",
+                url: "https://www.poetryfoundation.org",
+                category: "humanities",
+                description: "Access to poetry and other resources.",
+                fullContent: "The Poetry Foundation provides access to poetry and other literary resources. The website contains over 10,000 poems, poet biographies, and audio recordings of poetry readings. All content is freely available and searchable. The Poetry Foundation is one of the largest literary organizations in the world.",
+                icon: "fas fa-pen-nib",
+                freeContent: true
+            },
+            {
+                name: "Project Euclid",
+                url: "https://projecteuclid.org",
+                category: "science",
+                description: "Math/Statistics-Only titles listed on the landing page are open access. Look for a green circle with a check mark for open access articles.",
+                fullContent: "Project Euclid provides open access journals and books in mathematics and statistics. Look for a green circle with a check mark for open access articles. Project Euclid is a partnership between Cornell University and the Duke University Press. The platform hosts over 100 peer-reviewed journals in theoretical and applied mathematics.",
+                icon: "fas fa-calculator",
+                freeContent: true
+            },
+            {
+                name: "Project Gutenberg",
+                url: "https://www.gutenberg.org",
+                category: "books",
+                description: "E-books; Project Gutenberg offers over 50,000 free e-books: choose among free epub books, free kindle books, download them or read them online.",
+                fullContent: "Project Gutenberg offers over 60,000 free e-books: choose among free epub books, free kindle books, download them or read them online. The collection consists primarily of public domain works of literature. It is the oldest digital library and a pioneer of open access publishing. Books are available in multiple formats including HTML, EPUB, Kindle, and plain text.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "PubMed Central",
+                url: "https://www.ncbi.nlm.nih.gov/pmc",
+                category: "medicine",
+                description: "Health; PubMed Central® (PMC) is a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM).",
+                fullContent: "PubMed Central (PMC) is a free full-text archive of biomedical and life sciences journal literature at the U.S. National Institutes of Health's National Library of Medicine (NIH/NLM). PMC contains over 7 million full-text articles and is growing rapidly. Participation in PMC is required for NIH-funded research. All articles are permanently archived and freely available.",
+                icon: "fas fa-heartbeat",
+                freeContent: true
+            },
+            {
+                name: "Redalyc",
+                url: "https://www.redalyc.org",
+                category: "science",
+                description: "Science; Hundreds of peer-reviewed open access research journals, published by more than 500 institutions from twenty-two Ibero-American countries, indexed by Redalyc.",
+                fullContent: "Redalyc indexes hundreds of peer-reviewed open access research journals, published by more than 500 institutions from twenty-two Ibero-American countries. The platform provides access to over 1,500 journals and 600,000 articles. All content is in Spanish and Portuguese, with many articles also available in English.",
+                icon: "fas fa-globe",
+                freeContent: true
+            },
+            {
+                name: "Registry of Research Data Repositories",
+                url: "https://www.re3data.org",
+                category: "data",
+                description: "Data sets; re3data.org has reached a milestone of identifying and listing 1,500 research data repositories, making it the largest and most comprehensive registry of data repositories available on the web.",
+                fullContent: "re3data.org is the largest and most comprehensive registry of research data repositories available on the web. The registry now indexes over 2,500 research data repositories from all academic disciplines. Each repository entry includes information about access policies, data licenses, and technical specifications.",
+                icon: "fas fa-archive",
+                freeContent: true
+            },
+            {
+                name: "Science.gov",
+                url: "https://www.science.gov",
+                category: "science",
+                description: "Science; Science.gov searches over 60 databases and over 2200 selected websites from 15 federal agencies, offering 200 million pages of authoritative U.S. government science information including research and development results.",
+                fullContent: "Science.gov searches over 60 databases and over 2200 selected websites from 15 federal agencies, offering 200 million pages of authoritative U.S. government science information. The portal provides access to research and development results from agencies including DOE, NASA, NIH, and USDA. All content is freely available without subscription.",
+                icon: "fas fa-flask",
+                freeContent: true
+            },
+            {
+                name: "ScienceDirect Open Access Journals",
+                url: "https://www.sciencedirect.com/open-access",
+                category: "science",
+                description: "Science, chemistry, biology, mathematics, engineering and technology, physics, medicine and more.",
+                fullContent: "ScienceDirect Open Access Journals provide open access to research in science, chemistry, biology, mathematics, engineering and technology, physics, medicine and more. Elsevier publishes over 600 fully open access journals on the ScienceDirect platform. All articles are peer-reviewed and freely available under Creative Commons licenses.",
+                icon: "fas fa-microscope",
+                freeContent: true
+            },
+            {
+                name: "SpringerOpen",
+                url: "https://www.springeropen.com",
+                category: "multidisciplinary",
+                description: "Freely and permanently available online for anyone, anywhere. Open access publishing allows free access to and distribution of published articles and books.",
+                fullContent: "SpringerOpen provides open access journals and books freely and permanently available online for anyone, anywhere. SpringerOpen includes over 200 peer-reviewed open access journals across all scientific disciplines. Springer also publishes hundreds of open access books each year through its SpringerOpen program.",
+                icon: "fas fa-book",
+                freeContent: true
+            },
+            {
+                name: "Taylor & Francis Open Journals",
+                url: "https://www.tandfonline.com/openaccess",
+                category: "multidisciplinary",
+                description: "Multi-Subject * Look for 'Open access' in green; Articles that are open access will appear with the green 'Open access' indicator in the list of search results.",
+                fullContent: "Taylor & Francis Open Journals provide open access articles across all subject areas. Look for the green 'Open access' indicator in search results. Taylor & Francis publishes over 250 fully open access journals and offers open access options across its portfolio of 2,700+ journals. All open access articles are freely available and permanently archived.",
+                icon: "fas fa-newspaper",
+                freeContent: true
+            },
+            {
+                name: "The Avalon Project at Yale Law School",
+                url: "https://avalon.law.yale.edu",
+                category: "social",
+                description: "Political Science; Full-text of primary documents in law, history and diplomacy. Contains special collections such at 9/11, Cold War, and Inaugural Addresses of the Presidents. Also includes international documents.",
+                fullContent: "The Avalon Project provides full-text of primary documents in law, history and diplomacy. Contains special collections on 9/11, Cold War, and Inaugural Addresses of the Presidents. The collection includes documents from ancient times to the present, including treaties, constitutions, and diplomatic correspondence. All documents are freely available in HTML format.",
+                icon: "fas fa-balance-scale",
+                freeContent: true
+            },
+            {
+                name: "The Complete Works of William Shakespeare",
+                url: "https://shakespeare.mit.edu",
+                category: "humanities",
+                description: "Literature; Full texts can be obtained by searching either the chronological listing or the alphabetical listing in this site.",
+                fullContent: "The Complete Works of William Shakespeare provides full texts searchable by chronological or alphabetical listing. This MIT-hosted website contains all of Shakespeare's plays and poems in HTML format. The text is based on the Moby Shakespeare, a public domain edition. All content is freely available for educational use.",
+                icon: "fas fa-theater-masks",
+                freeContent: true
+            },
+            {
+                name: "THOMASNET.com",
+                url: "https://www.thomasnet.com",
+                category: "social",
+                description: "Business; Freely searchable database of hundreds of thousands of North American manufacturers, suppliers, and products.",
+                fullContent: "THOMASNET.com is a freely searchable database of hundreds of thousands of North American manufacturers, suppliers, and products. The platform provides detailed company profiles, product catalogs, and CAD drawings. It is the premier sourcing platform for industrial products and services.",
+                icon: "fas fa-industry",
+                freeContent: true
+            },
+            {
+                name: "USA.gov",
+                url: "https://www.usa.gov",
+                category: "social",
+                description: "U.S. Government official website.",
+                fullContent: "USA.gov is the U.S. Government's official web portal. The site provides information on government services, benefits, and programs. It also includes contact information for federal, state, and local government agencies. All content is freely available.",
+                icon: "fas fa-flag-usa",
+                freeContent: true
+            },
+            {
+                name: "Wiley Open Access",
+                url: "https://authorservices.wiley.com/open-research/open-access",
+                category: "science",
+                description: "Science; Wiley Open Access journals are supported by a network of authoritative journals and societies as well as internationally renowned editorial board members.",
+                fullContent: "Wiley Open Access journals are supported by a network of authoritative journals and societies as well as internationally renowned editorial board members. Wiley publishes over 200 fully open access journals and offers open access options across its portfolio. Subjects include life sciences, health sciences, physical sciences, and social sciences.",
+                icon: "fas fa-book-open",
+                freeContent: true
+            },
+            {
+                name: "WorldCat",
+                url: "https://www.worldcat.org",
+                category: "multidisciplinary",
+                description: "Catalog; Online catalog of libraries worldwide. Search for: books, articles, media in one site. Usually referral information only, limited full-text.",
+                fullContent: "WorldCat is an online catalog of libraries worldwide. Search for books, articles, media in one site. WorldCat is the world's largest bibliographic database, containing over 500 million records from more than 10,000 libraries. While primarily a discovery tool, WorldCat links to digitized content and open access materials where available.",
+                icon: "fas fa-search",
+                freeContent: true
+            },
+            {
+                name: "Your Dictionary",
+                url: "https://www.yourdictionary.com",
+                category: "multidisciplinary",
+                description: "Dictionary, Thesaurus, Quotes and More.",
+                fullContent: "Your Dictionary provides dictionary, thesaurus, quotes and more language resources. The site includes definitions, example sentences, word origins, and grammar guides. It also offers bilingual dictionaries in over 40 languages. All content is freely available.",
+                icon: "fas fa-book",
+                freeContent: true
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupScrollAnimations();
+            renderDatabases();
+            setupCategoryFilters();
+            setupSearch();
+            checkAuthentication();
+            updateNavigation();
+            
+            // Update database count - now includes the 3 new library databases
+            document.getElementById('total-databases').textContent = databases.length;
+        });
+
+        // Render all databases
+        function renderDatabases(filteredDatabases = databases) {
+            const container = document.getElementById('databases-container');
+            container.innerHTML = '';
+            
+            filteredDatabases.forEach(db => {
+                const card = createDatabaseCard(db);
+                container.appendChild(card);
+            });
+            
+            // Add scroll reveal animation
+            setTimeout(() => {
+                document.querySelectorAll('.database-card').forEach(card => {
+                    card.classList.add('scroll-reveal');
+                });
+                setupScrollAnimations();
+            }, 100);
+        }
+
+        // Create database card element
+        function createDatabaseCard(db) {
+            const card = document.createElement('div');
+            card.className = 'database-card p-6';
+            card.setAttribute('data-category', db.category);
+            card.setAttribute('data-name', db.name.toLowerCase());
+            
+            // Get category color
+            const categoryColors = {
+                multidisciplinary: 'from-purple-500 to-pink-500',
+                science: 'from-blue-500 to-cyan-500',
+                medicine: 'from-green-500 to-emerald-500',
+                humanities: 'from-yellow-500 to-orange-500',
+                social: 'from-red-500 to-pink-500',
+                library: 'from-indigo-500 to-purple-500',
+                data: 'from-indigo-500 to-purple-500',
+                books: 'from-teal-500 to-green-500'
+            };
+            
+            const color = categoryColors[db.category] || 'from-gray-500 to-gray-700';
+            
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br ${color}">
+                            <i class="${db.icon} text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">${db.name}</h3>
+                            <span class="database-category text-xs bg-gradient-to-r ${color} text-white">
+                                ${db.category.charAt(0).toUpperCase() + db.category.slice(1)}
+                            </span>
+                        </div>
+                    </div>
+                    ${db.freeContent ? 
+                        '<span class="free-access-badge"><i class="fas fa-unlock"></i> Free Content</span>' : 
+                        '<span class="open-access-badge"><i class="fas fa-lock-open"></i> Open Access</span>'}
+                </div>
+                
+                <p class="text-gray-600 text-sm mb-4 line-clamp-3">${db.description}</p>
+                
+                <div class="flex items-center justify-between mt-auto">
+                    <a href="${db.url}" target="_blank" class="database-link">
+                        <i class="fas fa-external-link-alt"></i> Access Database
+                    </a>
+                    <button onclick="shareDatabase('${db.name}', '${db.url}')" class="p-2 text-gray-500 hover:text-purple-600 transition-colors">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Setup category filters
+        function setupCategoryFilters() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    filterDatabases(category);
+                });
+            });
+        }
+
+        // Filter databases by category
+        function filterDatabases(category) {
+            if (category === 'all') {
+                renderDatabases();
+            } else {
+                const filtered = databases.filter(db => db.category === category);
+                renderDatabases(filtered);
+            }
+        }
+
+        // Setup search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('global-search');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+
+        // Perform search - NOW SEARCHES THROUGH FULL CONTENT
+        function performSearch() {
+            const query = document.getElementById('global-search').value.toLowerCase().trim();
+            
+            if (!query) {
+                renderDatabases();
+                return;
+            }
+            
+            const results = databases.filter(db => 
+                db.name.toLowerCase().includes(query) ||
+                db.description.toLowerCase().includes(query) ||
+                db.category.toLowerCase().includes(query) ||
+                (db.fullContent && db.fullContent.toLowerCase().includes(query))
+            );
+            
+            renderDatabases(results);
+            
+            // Update active filter button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.getAttribute('data-category') === 'all') {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Show notification with result count
+            if (results.length > 0) {
+                showNotification(`Found ${results.length} database${results.length !== 1 ? 's' : ''} matching "${query}"`, 'success');
+            } else {
+                showNotification(`No databases found matching "${query}"`, 'error');
+            }
+        }
+
+        // Share database
+        function shareDatabase(name, url) {
+            if (navigator.share) {
+                navigator.share({
+                    title: name,
+                    text: `Check out this open access database: ${name}`,
+                    url: url
+                }).catch(() => {
+                    // User cancelled share
+                });
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(`${name}: ${url}`).then(() => {
+                    showNotification('Link copied to clipboard!', 'success');
+                }).catch(() => {
+                    showNotification('Unable to copy link', 'error');
+                });
+            }
+        }
+
+        // Scroll animations
+        function setupScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} mr-3"></i><span>${message}</span></div>`;
+            container.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 400);
+            }, 4000);
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Authentication functions
+        function checkAuthentication() {
+            const userLoggedIn = sessionStorage.getItem('userLoggedIn');
+            const adminLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            
+            if (!userLoggedIn && !adminLoggedIn) {
+                // No action needed for this page
+            }
+        }
+
+        function handleUserRegistration(e) {
+            e.preventDefault();
+            showNotification('Registration successful!', 'success');
+            closeModal('register-modal');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            if (username === 'admin' && password === 'admin123') {
+                sessionStorage.setItem('adminLoggedIn', 'true');
+                sessionStorage.setItem('adminUsername', username);
+                closeModal('admin-login-modal');
+                showNotification('Admin login successful!', 'success');
+                updateNavigation();
+            } else {
+                showNotification('Invalid credentials!', 'error');
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('userLoggedIn');
+            sessionStorage.removeItem('currentUser');
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUsername');
+            window.location.href = 'index.html';
+        }
+
+        function updateNavigation() {
+            const userLoggedIn = sessionStorage.getItem('userLoggedIn');
+            const adminLoggedIn = sessionStorage.getItem('adminLoggedIn');
+
+            const registerBtn = document.getElementById('nav-register-btn');
+            const adminBtn = document.getElementById('nav-admin-btn');
+            const adminPanelBtn = document.getElementById('nav-admin-panel-btn');
+            const logoutBtn = document.getElementById('nav-logout-btn');
+            const mobileRegisterBtn = document.getElementById('mobile-register-btn');
+            const mobileAdminBtn = document.getElementById('mobile-admin-btn');
+            const mobileAdminPanelBtn = document.getElementById('mobile-admin-panel-btn');
+            const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
+
+            if (adminLoggedIn) {
+                if (registerBtn) registerBtn.classList.add('hidden');
+                if (adminBtn) adminBtn.classList.add('hidden');
+                if (adminPanelBtn) adminPanelBtn.classList.remove('hidden');
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (mobileRegisterBtn) mobileRegisterBtn.classList.add('hidden');
+                if (mobileAdminBtn) mobileAdminBtn.classList.add('hidden');
+                if (mobileAdminPanelBtn) mobileAdminPanelBtn.classList.remove('hidden');
+                if (mobileLogoutBtn) mobileLogoutBtn.classList.remove('hidden');
+            } else if (userLoggedIn) {
+                if (registerBtn) registerBtn.classList.add('hidden');
+                if (adminBtn) adminBtn.classList.add('hidden');
+                if (adminPanelBtn) adminPanelBtn.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (mobileRegisterBtn) mobileRegisterBtn.classList.add('hidden');
+                if (mobileAdminBtn) mobileAdminBtn.classList.add('hidden');
+                if (mobileAdminPanelBtn) mobileAdminPanelBtn.classList.add('hidden');
+                if (mobileLogoutBtn) mobileLogoutBtn.classList.remove('hidden');
+            } else {
+                if (registerBtn) registerBtn.classList.remove('hidden');
+                if (adminBtn) adminBtn.classList.remove('hidden');
+                if (adminPanelBtn) adminPanelBtn.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (mobileRegisterBtn) mobileRegisterBtn.classList.remove('hidden');
+                if (mobileAdminBtn) mobileAdminBtn.classList.remove('hidden');
+                if (mobileAdminPanelBtn) mobileAdminPanelBtn.classList.add('hidden');
+                if (mobileLogoutBtn) mobileLogoutBtn.classList.add('hidden');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

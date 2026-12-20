@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Statistics - Kano State University Libraries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f5f7fa; }
+        
+        .sidebar {
+            background: linear-gradient(180deg, #1a365d 0%, #2d3748 100%);
+            min-height: 100vh;
+        }
+        
+        .sidebar-item {
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .sidebar-item:hover, .sidebar-item.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: #667eea;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .data-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .data-table tr:hover {
+            background: #f7fafc;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-student { background: #c6f6d5; color: #22543d; }
+        .status-staff { background: #bee3f8; color: #2a4365; }
+        .status-researcher { background: #e9d8fd; color: #553c9a; }
+        .status-visitor { background: #feebc8; color: #744210; }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .action-btn.view {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .search-box {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.4s ease;
+        }
+        
+        .notification.show { transform: translateX(0); }
+        .notification.success { background: linear-gradient(135deg, #11998e, #38ef7d); }
+        .notification.info { background: linear-gradient(135deg, #667eea, #764ba2); }
+        
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside class="sidebar w-64 fixed left-0 top-0 h-full z-50">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-university text-white"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">Admin Panel</span>
+                </div>
+                
+                <nav>
+                    <a href="admin.html" class="sidebar-item">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'databases')">
+                        <i class="fas fa-database"></i> Databases
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'users')">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="admin.html" class="sidebar-item" onclick="sessionStorage.setItem('adminTab', 'analytics')">
+                        <i class="fas fa-chart-line"></i> Analytics
+                    </a>
+                    <div class="sidebar-item active">
+                        <i class="fas fa-table"></i> User Statistics
+                    </div>
+                    <a href="add-database.html" class="sidebar-item">
+                        <i class="fas fa-plus-circle"></i> Add/Remove DB
+                    </a>
+                    <div class="sidebar-item" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-8 main-content">
+            <!-- Header -->
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold gradient-text">User Statistics</h1>
+                    <p class="text-gray-500">Detailed view of all registered users and their activity</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <input type="text" id="search-users" class="search-box" placeholder="Search users..." oninput="filterUsers()">
+                    <button onclick="exportData()" class="action-btn view">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <a href="admin.html" class="action-btn view">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+            </header>
+
+            <!-- Stats Summary -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Users</p>
+                            <h3 class="text-3xl font-bold gradient-text" id="total-users">0</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Students</p>
+                            <h3 class="text-3xl font-bold" style="color: #22543d;" id="total-students">0</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Staff</p>
+                            <h3 class="text-3xl font-bold" style="color: #2a4365;" id="total-staff">0</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Visits</p>
+                            <h3 class="text-3xl font-bold" style="color: #553c9a;" id="total-visits">0</h3>
+                        </div>
+                        <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="table-container">
+                <div class="p-6 border-b">
+                    <h3 class="text-xl font-bold text-gray-800">Registered Users</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user mr-2"></i>Name</th>
+                                <th><i class="fas fa-university mr-2"></i>University</th>
+                                <th><i class="fas fa-id-badge mr-2"></i>Status</th>
+                                <th><i class="fas fa-calendar mr-2"></i>Date Registered</th>
+                                <th><i class="fas fa-eye mr-2"></i>Total Visits</th>
+                                <th><i class="fas fa-clock mr-2"></i>Last Visit</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-users-message" class="p-8 text-center text-gray-500 hidden">
+                    <i class="fas fa-users text-4xl mb-4 text-gray-300"></i>
+                    <p>No registered users found.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <script>
+        let allUsers = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!sessionStorage.getItem('adminLoggedIn')) {
+                window.location.href = 'index.html';
+                return;
+            }
+            loadUserStatistics();
+        });
+
+        function loadUserStatistics() {
+            allUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+            
+            // Calculate summary stats
+            const totalUsers = allUsers.length;
+            const students = allUsers.filter(u => u.status === 'Student').length;
+            const staff = allUsers.filter(u => u.status === 'Staff').length;
+            const totalVisits = allUsers.reduce((sum, u) => sum + (u.visits || 1), 0);
+            
+            document.getElementById('total-users').textContent = totalUsers;
+            document.getElementById('total-students').textContent = students;
+            document.getElementById('total-staff').textContent = staff;
+            document.getElementById('total-visits').textContent = totalVisits.toLocaleString();
+            
+            renderUsersTable(allUsers);
+        }
+
+        function renderUsersTable(users) {
+            const tbody = document.getElementById('users-table-body');
+            const noUsersMsg = document.getElementById('no-users-message');
+            
+            tbody.innerHTML = '';
+            
+            if (users.length === 0) {
+                noUsersMsg.classList.remove('hidden');
+                return;
+            }
+            
+            noUsersMsg.classList.add('hidden');
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                const initials = user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const statusClass = `status-${user.status.toLowerCase()}`;
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                ${initials}
+                            </div>
+                            <span class="font-medium">${user.name}</span>
+                        </div>
+                    </td>
+                    <td>${user.university}</td>
+                    <td><span class="status-badge ${statusClass}">${user.status}</span></td>
+                    <td>${new Date(user.registrationDate).toLocaleDateString()}</td>
+                    <td><span class="font-bold text-purple-600">${user.visits || 1}</span></td>
+                    <td>${new Date(user.lastVisit).toLocaleString()}</td>
+                    <td>
+                        <button onclick="viewUserDetails('${user.name}')" class="action-btn view text-sm">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function filterUsers() {
+            const query = document.getElementById('search-users').value.toLowerCase();
+            const filtered = allUsers.filter(user => 
+                user.name.toLowerCase().includes(query) ||
+                user.university.toLowerCase().includes(query) ||
+                user.status.toLowerCase().includes(query)
+            );
+            renderUsersTable(filtered);
+        }
+
+        function viewUserDetails(userName) {
+            const user = allUsers.find(u => u.name === userName);
+            if (user) {
+                showNotification(`User: ${user.name} | University: ${user.university} | Visits: ${user.visits || 1}`, 'info');
+            }
+        }
+
+        function exportData() {
+            const csvContent = [
+                ['Name', 'University', 'Status', 'Date Registered', 'Total Visits', 'Last Visit'],
+                ...allUsers.map(u => [
+                    u.name,
+                    u.university,
+                    u.status,
+                    new Date(u.registrationDate).toLocaleDateString(),
+                    u.visits || 1,
+                    new Date(u.lastVisit).toLocaleString()
+                ])
+            ].map(row => row.join(',')).join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'user-statistics.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('User statistics exported successfully!', 'success');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUsername');
+            window.location.href = 'index.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            const container = document.getElementById('notification-container');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `<div class="flex items-center"><i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-3"></i><span>${message}</span></div>`;
+            container.appendChild(notification);
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
